@@ -66,3 +66,29 @@ smart-bike-rental-bullet/
 This milestone focuses on database design and implementation, including entity identification, ERD development, relational schema creation, constraints, indexes, and sample data.
 
 Application development and API implementation are outside the scope of this milestone.
+
+
+## 8. User Stories Traceability
+
+The following table maps each database entity to the user stories it supports.
+
+| Database Entity | Related User Stories |
+|---|---|
+| `users` | US-01, US-02, US-03, US-24 |
+| `verification_codes` | US-01 |
+| `bikes` | US-04, US-06, US-07, US-08, US-18, US-21, US-26 |
+| `stations` | US-05, US-14, US-21 |
+| `rentals` | US-09, US-10, US-11, US-14, US-15, US-23, US-27 |
+| `payments` | US-13, US-23 |
+| `reservations` | US-16 |
+| `damage_reports` | US-18 |
+| `maintenance_records` | US-18 |
+| `pricing_rules` | US-11, US-23 |
+| `rental_policies` | US-17 |
+| `policy_acceptances` | US-17 |
+| `loyalty_rewards` | US-22 |
+| `user_rewards` | US-22 |
+| `loyalty_points_transactions` | US-22 |
+| `emergency_requests` | US-19 |
+
+*Note: The mapping should be checked against the final accepted user stories and acceptance criteria before submission.*
