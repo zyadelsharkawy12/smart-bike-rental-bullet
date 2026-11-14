@@ -92,3 +92,37 @@ The following table maps each database entity to the user stories it supports.
 | `emergency_requests` | US-19 |
 
 *Note: The mapping should be checked against the final accepted user stories and acceptance criteria before submission.*
+
+
+
+## 8. Team Members
+
+| Name | Role |
+|---|---|
+| [Team Leader Name] | Zyad Elsharkawy |
+| [Member 2] | Hesham Mohammed |
+| [Member 3] | eyad samer |
+| [Member 4] | youssef draz |
+| [Member 5] | abdallah elhadidi |
+| [Member 6] | ahmed mahmoud |
+| [Member 7] | seif sewify |
+| [Member 8] | kenzy ahmed |
+| [Member 9] | adel elhamy |
+| [Member 10] | khadiga osama |
+## 9. Database Setup
+
+The database is implemented using PostgreSQL.
+
+### SQL Execution Order
+
+Run the following scripts in order:
+
+1. `schema/01_create_tables.sql`
+2. `schema/02_constraints_indexes.sql`
+3. `schema/03_seed_data.sql`
+
+### Project Files
+
+- `docs/` — ERD files and documentation.
+- `schema/` — SQL scripts for database creation, constraints, indexes, and sample data.
+- `README.md` — Project documentation.
