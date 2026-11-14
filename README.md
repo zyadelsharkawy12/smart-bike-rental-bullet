@@ -126,3 +126,12 @@ Run the following scripts in order:
 - `docs/` — ERD files and documentation.
 - `schema/` — SQL scripts for database creation, constraints, indexes, and sample data.
 - `README.md` — Project documentation.
+
+
+## 10. Entity Relationship Diagram (ERD)
+
+The database structure and relationships are illustrated in the ERD below.
+
+![Smart Bike Rental ERD](docs/erd.png)
+
+[View Editable ERD](docs/erd.drawio)
