@@ -19,7 +19,7 @@ This table stores the rewards that riders can redeem using their loyalty points.
 | reward_name | Name of the reward |
 | description | Description of the reward |
 | points_required | Number of points required to redeem the reward |
-| reward_type | Type of discount, such as fixed or percentage discount |
+| reward_type | fixed_discount,  percentage_discount |
 | discount_value | Monetary or percentage value of the discount |
 | is_active | Indicates whether the reward is available |
 | created_at | Date and time when the reward was created |
@@ -40,7 +40,7 @@ This table records the rewards earned or redeemed by individual users.
 | user_id | Foreign key referencing the user |
 | reward_id | Foreign key referencing the reward |
 | points_redeemed | Number of points spent to obtain the reward |
-| reward_status | Current status of the reward |
+| reward_status | available, redeemed, expired |
 | earned_at | Date and time when the reward was obtained |
 | redeemed_at | Date and time when the reward was redeemed |
 
@@ -58,8 +58,8 @@ This table stores the history of loyalty point transactions for each user.
 |---|---|
 | points_transaction_id | Primary key that uniquely identifies each transaction |
 | user_id | Foreign key referencing the user |
-| rental_id | Optional foreign key referencing the related rental |
-| user_reward_id | Optional foreign key referencing the redeemed reward |
+| rental_id | nullable foreign key referencing the related rental |
+| user_reward_id | nullable foreign key referencing the redeemed reward |
 | points_change | Number of points added or deducted |
 | transaction_type | Type of transaction: earn, redeem, or adjustment |
 | created_at | Date and time when the transaction occurred |
