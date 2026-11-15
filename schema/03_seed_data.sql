@@ -1,4 +1,3 @@
-
 -- Smart Bike Rental App
 -- Complete Sample Data
 -- PostgreSQL
