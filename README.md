@@ -135,3 +135,26 @@ The database structure and relationships are illustrated in the ERD below.
 ![Smart Bike Rental ERD](docs/erd.png)
 
 [View Editable ERD](docs/erd.drawio)
+
+
+## 11. Entity-to-User-Story Traceability
+
+| Entity | Related User Story |
+|---|---|
+| users | Rider registration, login, and account management |
+| verification_codes | Rider email verification |
+| stations | View and manage bike stations |
+| bikes | View, rent, and manage bicycles |
+| pricing_rules | View and manage rental pricing |
+| rentals | Start, track, and end rentals |
+| payments | Pay for bike rentals using Visa |
+| reservations | Reserve a bicycle |
+| damage_reports | Report bicycle damage |
+| maintenance_records | Manage bicycle maintenance |
+| rental_policies | Manage rental policies |
+| policy_acceptances | Accept rental policies |
+| loyalty_rewards | Manage loyalty rewards |
+| user_rewards | Redeem loyalty rewards |
+| loyalty_points_transactions | Earn and redeem loyalty points |
+| emergency_requests | Submit emergency requests |
+
