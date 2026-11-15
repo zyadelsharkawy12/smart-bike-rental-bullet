@@ -97,7 +97,7 @@ The following table maps each database entity to the user stories it supports.
 
 ## 8. Team Members
 
-| Name | Role |
+| Name | Role | 
 |---|---|
 | [Team Leader Name] | Zyad Elsharkawy |
 | [Member 2] | Hesham Mohammed |
@@ -105,7 +105,7 @@ The following table maps each database entity to the user stories it supports.
 | [Member 4] | youssef draz |
 | [Member 5] | abdallah elhadidi |
 | [Member 6] | ahmed mahmoud |
-| [Member 7] | seif sewify |
+| [Member 7] | seif sewify | 
 | [Member 8] | kenzy ahmed |
 | [Member 9] | adel elhamy |
 | [Member 10] | khadiga osama |
