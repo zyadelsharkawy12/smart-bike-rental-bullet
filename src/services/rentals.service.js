@@ -1,4 +1,3 @@
-
 'use strict';
 
 // Provisional estimates: confirm these factors with the team before merging.
