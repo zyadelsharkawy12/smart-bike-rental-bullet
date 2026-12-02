@@ -80,8 +80,10 @@ function createService(pool) {
   return { endRental, history };
 }
 
-module.exports = {
-  endRental: (...args) => createService(require('../config/db')).endRental(...args),
-  history: (...args) => createService(require('../config/db')).history(...args),
-  createService, distanceKm
-};
+
+  module.exports = {
+    endRental: (...args) => createService(require('../config/database')).endRental(...args),
+    history: (...args) => createService(require('../config/database')).history(...args),
+    createService, distanceKm
+  };
+  
