@@ -1,0 +1,158 @@
+json
+{
+ "info": {
+  "name": "Smart Lock & GPS (US-008)",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "3 - Smart Lock & Live Location",
+   "item": [
+    {
+     "name": "Unlock without token -> 401",
+     "request": {
+      "method": "POST",
+      "header": [{ "key": "Content-Type", "value": "application/json" }],
+      "url": "{{baseUrl}}/bikes/{{bikeId}}/unlock",
+      "body": { "mode": "raw", "raw": "{\n  \"qr_payload\": \"{{qrPayload}}\"\n}" }
+     },
+     "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Status is 401', () => pm.response.to.have.status(401));"
+     ] } }]
+    },
+    {
+     "name": "Unlock with fake QR -> 400",
+     "request": {
+      "method": "POST",
+      "header": [
+       { "key": "Authorization", "value": "Bearer {{riderToken}}" },
+       { "key": "Content-Type", "value": "application/json" }
+      ],
+      "url": "{{baseUrl}}/bikes/{{bikeId}}/unlock",
+      "body": { "mode": "raw", "raw": "{\n  \"qr_payload\": \"FAKE-QR\"\n}" }
+     },
+     "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+     ] } }]
+    },
+    {
+     "name": "Unlock bike & start trip -> 201",
+     "request": {
+      "method": "POST",
+      "header": [
+       { "key": "Authorization", "value": "Bearer {{riderToken}}" },
+       { "key": "Content-Type", "value": "application/json" }
+      ],
+      "url": "{{baseUrl}}/bikes/{{bikeId}}/unlock",
+      "body": { "mode": "raw", "raw": "{\n  \"qr_payload\": \"{{qrPayload}}\"\n}" }
+     },
+     "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+      "pm.test('Lock command is UNLOCK', () => pm.expect(pm.response.json().lock.command).to.eql('UNLOCK'));",
+      "pm.collectionVariables.set('rentalId', pm.response.json().rental.rental_id);"
+     ] } }]
+    },
+    {
+     "name": "Unlock again -> 409",
+     "request": {
+      "method": "POST",
+      "header": [
+       { "key": "Authorization", "value": "Bearer {{riderToken}}" },
+       { "key": "Content-Type", "value": "application/json" }
+      ],
+      "url": "{{baseUrl}}/bikes/{{bikeId}}/unlock",
+      "body": { "mode": "raw", "raw": "{\n  \"qr_payload\": \"{{qrPayload}}\"\n}" }
+     },
+     "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Status is 409', () => pm.response.to.have.status(409));"
+     ] } }]
+    },
+    {
+     "name": "Lock status without device key -> 401",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": "{{baseUrl}}/bikes/{{bikeId}}/lock-status"
+     },
+     "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Status is 401', () => pm.response.to.have.status(401));"
+     ] } }]
+    },
+    {
+     "name": "Device polls lock status -> 200",
+     "request": {
+      "method": "GET",
+      "header": [{ "key": "x-device-key", "value": "{{deviceKey}}" }],
+      "url": "{{baseUrl}}/bikes/{{bikeId}}/lock-status"
+     },
+     "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+      "pm.test('Lock is unlocked', () => pm.expect(pm.response.json().lock_state).to.eql('unlocked'));"
+     ] } }]
+    },
+    {
+     "name": "Device reports GPS position -> 200",
+     "request": {
+      "method": "POST",
+      "header": [
+       { "key": "x-device-key", "value": "{{deviceKey}}" },
+       { "key": "Content-Type", "value": "application/json" }
+      ],
+      "url": "{{baseUrl}}/bikes/{{bikeId}}/location",
+      "body": { "mode": "raw", "raw": "{\n  \"lat\": 30.0262,\n  \"lng\": 31.7195\n}" }
+     },
+     "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+      "pm.test('Latitude saved', () => pm.expect(pm.response.json().lat).to.eql(30.0262));"
+     ] } }]
+    },
+    {
+     "name": "Device reports out-of-range GPS -> 400",
+     "request": {
+      "method": "POST",
+      "header": [
+       { "key": "x-device-key", "value": "{{deviceKey}}" },
+       { "key": "Content-Type", "value": "application/json" }
+      ],
+      "url": "{{baseUrl}}/bikes/{{bikeId}}/location",
+      "body": { "mode": "raw", "raw": "{\n  \"lat\": 120,\n  \"lng\": 31.7\n}" }
+     },
+     "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+     ] } }]
+    },
+    {
+     "name": "App reads bike location -> 200",
+     "request": {
+      "method": "GET",
+      "header": [{ "key": "Authorization", "value": "Bearer {{riderToken}}" }],
+      "url": "{{baseUrl}}/bikes/{{bikeId}}/location"
+     },
+     "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+      "pm.test('Has lat and lng', () => { const b = pm.response.json(); pm.expect(b).to.have.property('lat'); pm.expect(b).to.have.property('lng'); });"
+     ] } }]
+    },
+    {
+     "name": "Location of missing bike -> 404",
+     "request": {
+      "method": "GET",
+      "header": [{ "key": "Authorization", "value": "Bearer {{riderToken}}" }],
+      "url": "{{baseUrl}}/bikes/99999/location"
+     },
+     "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Status is 404', () => pm.response.to.have.status(404));"
+     ] } }]
+    }
+   ]
+  }
+ ],
+ "variable": [
+  { "key": "baseUrl", "value": "http://localhost:3000/api" },
+  { "key": "riderToken", "value": "" },
+  { "key": "bikeId", "value": "1" },
+  { "key": "qrPayload", "value": "" },
+  { "key": "deviceKey", "value": "" },
+  { "key": "rentalId", "value": "" }
+ ]
+}
