@@ -36,7 +36,7 @@ function createService(pool) {
       if (!rental) throw fail(404, 'Rental not found');
       if (rental.rental_status !== 'active' || rental.end_time !== null) throw fail(409, 'Rental is not active');
       const { rows: [bike] } = await client.query('SELECT * FROM bikes WHERE bike_id = $1 FOR UPDATE', [rental.bike_id]);
-      if (!bike || bike.bike_status !== 'rented' || bike.lock_state !== 'UNLOCKED') throw fail(409, 'Bike is not in an active rental state');
+      if (!bike || bike.bike_status !== 'rented' || bike.lock_state !== 'unlocked') throw fail(409, 'Bike is not in an active rental state');
       // Serializes returns to the same station. Other docking writers must use the same convention.
       const { rows: [station] } = await client.query('SELECT * FROM stations WHERE station_id = $1 FOR UPDATE', [endStationId]);
       if (!station) throw fail(404, 'Station not found');
@@ -57,10 +57,10 @@ function createService(pool) {
         FROM pricing_rules p WHERE r.rental_id = $1 AND p.pricing_rule_id = r.pricing_rule_id
         RETURNING r.*`, [rentalId, endStationId, rounded, Number((rounded*CO2_PER_KM).toFixed(2)), Number((rounded*KCAL_PER_KM).toFixed(2))]);
       if (!updated) throw fail(409, 'Rental pricing rule not found');
-      await client.query(`UPDATE bikes SET bike_status = 'available', lock_state = 'LOCKED', station_id = $2,
+      await client.query(`UPDATE bikes SET bike_status = 'available', lock_state = 'locked', station_id = $2,
         lat = $3, lng = $4, location_updated_at = NOW(), updated_at = NOW() WHERE bike_id = $1`, [rental.bike_id,endStationId,station.latitude,station.longitude]);
       await client.query('COMMIT');
-      return { rental: updated, lock: { command: 'LOCK', lock_state: 'LOCKED' } };
+      return { rental: updated, lock: { command: 'LOCK', lock_state: 'locked' } };
     } catch (err) {
       await client.query('ROLLBACK');
       throw err;
@@ -82,8 +82,8 @@ function createService(pool) {
 
 
   module.exports = {
-    endRental: (...args) => createService(require('../config/database')).endRental(...args),
-    history: (...args) => createService(require('../config/database')).history(...args),
+    endRental: (...args) => createService(require('../config/db')).endRental(...args),
+    history: (...args) => createService(require('../config/db')).history(...args),
     createService, distanceKm
   };
   
