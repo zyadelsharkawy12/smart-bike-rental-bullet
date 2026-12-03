@@ -50,6 +50,30 @@
           ]
         },
         {
+          "name": "History with invalid token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid-token"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rentals/history"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "End without token",
           "request": {
             "method": "POST",
@@ -215,8 +239,10 @@
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
                   "const data = pm.response.json();",
                   "pm.test(\"Rental completed\", () => { pm.expect(data.rental.rental_status).to.eql(\"completed\"); pm.expect(data.rental.end_time).to.be.ok; });",
-                  "pm.test(\"Lock command\", () => pm.expect(data.lock.lock_state).to.eql(\"LOCKED\"));",
-                  "pm.test(\"Sustainability values nonnegative\", () => { for (const field of [\"distance_km\", \"co2_saved_g\", \"calories_burned\"]) { pm.expect(data.rental[field]).to.not.eql(null); pm.expect(Number(data.rental[field])).to.be.at.least(0); } });"
+                  "pm.test(\"Lock command\", () => pm.expect(data.lock.lock_state).to.eql(\"locked\"));",
+                  "pm.test(\"Sustainability values nonnegative\", () => { for (const field of [\"distance_km\", \"co2_saved_g\", \"calories_burned\"]) { pm.expect(data.rental[field]).to.not.eql(null); pm.expect(Number(data.rental[field])).to.be.at.least(0); } });",
+                  "pm.test(\"Destination station saved\", () => pm.expect(String(data.rental.end_station_id)).to.eql(String(pm.variables.get(\"endStationId\"))));",
+                  "pm.test(\"Lock command is LOCK\", () => pm.expect(data.lock.command).to.eql(\"LOCK\"));"
                 ]
               }
             }
