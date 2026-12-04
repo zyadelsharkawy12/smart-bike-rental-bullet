@@ -205,7 +205,7 @@ The migration is **idempotent**, so it can safely run more than once (on a re-ru
  rentals.co2_saved_g exists                                   | PASS
  rentals.calories_burned exists                               | PASS
  qr_codes has qr_id, bike_id, payload, qr_data_url, is_active | PASS
- lock_state uses LOCKED / UNLOCKED                            | PASS
+ lock_state uses locked / unlocked                            | PASS
  rentals.start_time has a default                             | PASS
  every bike has exactly one active QR code                    | PASS
  active QR code matches bikes.qr_code                         | PASS
