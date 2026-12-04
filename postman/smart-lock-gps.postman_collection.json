@@ -1,4 +1,3 @@
-json
 {
  "info": {
   "name": "Smart Lock & GPS (US-008)",
@@ -13,7 +12,7 @@ json
      "request": {
       "method": "POST",
       "header": [{ "key": "Content-Type", "value": "application/json" }],
-      "url": "{{baseUrl}}/bikes/{{bikeId}}/unlock",
+      "url": "{{baseUrl}}/api/bikes/{{bikeId}}/unlock",
       "body": { "mode": "raw", "raw": "{\n  \"qr_payload\": \"{{qrPayload}}\"\n}" }
      },
      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
@@ -28,7 +27,7 @@ json
        { "key": "Authorization", "value": "Bearer {{riderToken}}" },
        { "key": "Content-Type", "value": "application/json" }
       ],
-      "url": "{{baseUrl}}/bikes/{{bikeId}}/unlock",
+      "url": "{{baseUrl}}/api/bikes/{{bikeId}}/unlock",
       "body": { "mode": "raw", "raw": "{\n  \"qr_payload\": \"FAKE-QR\"\n}" }
      },
      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
@@ -43,7 +42,7 @@ json
        { "key": "Authorization", "value": "Bearer {{riderToken}}" },
        { "key": "Content-Type", "value": "application/json" }
       ],
-      "url": "{{baseUrl}}/bikes/{{bikeId}}/unlock",
+      "url": "{{baseUrl}}/api/bikes/{{bikeId}}/unlock",
       "body": { "mode": "raw", "raw": "{\n  \"qr_payload\": \"{{qrPayload}}\"\n}" }
      },
      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
@@ -60,7 +59,7 @@ json
        { "key": "Authorization", "value": "Bearer {{riderToken}}" },
        { "key": "Content-Type", "value": "application/json" }
       ],
-      "url": "{{baseUrl}}/bikes/{{bikeId}}/unlock",
+      "url": "{{baseUrl}}/api/bikes/{{bikeId}}/unlock",
       "body": { "mode": "raw", "raw": "{\n  \"qr_payload\": \"{{qrPayload}}\"\n}" }
      },
      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
@@ -72,7 +71,7 @@ json
      "request": {
       "method": "GET",
       "header": [],
-      "url": "{{baseUrl}}/bikes/{{bikeId}}/lock-status"
+      "url": "{{baseUrl}}/api/bikes/{{bikeId}}/lock-status"
      },
      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
       "pm.test('Status is 401', () => pm.response.to.have.status(401));"
@@ -83,7 +82,7 @@ json
      "request": {
       "method": "GET",
       "header": [{ "key": "x-device-key", "value": "{{deviceKey}}" }],
-      "url": "{{baseUrl}}/bikes/{{bikeId}}/lock-status"
+      "url": "{{baseUrl}}/api/bikes/{{bikeId}}/lock-status"
      },
      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
       "pm.test('Status is 200', () => pm.response.to.have.status(200));",
@@ -98,7 +97,7 @@ json
        { "key": "x-device-key", "value": "{{deviceKey}}" },
        { "key": "Content-Type", "value": "application/json" }
       ],
-      "url": "{{baseUrl}}/bikes/{{bikeId}}/location",
+      "url": "{{baseUrl}}/api/bikes/{{bikeId}}/location",
       "body": { "mode": "raw", "raw": "{\n  \"lat\": 30.0262,\n  \"lng\": 31.7195\n}" }
      },
      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
@@ -114,7 +113,7 @@ json
        { "key": "x-device-key", "value": "{{deviceKey}}" },
        { "key": "Content-Type", "value": "application/json" }
       ],
-      "url": "{{baseUrl}}/bikes/{{bikeId}}/location",
+      "url": "{{baseUrl}}/api/bikes/{{bikeId}}/location",
       "body": { "mode": "raw", "raw": "{\n  \"lat\": 120,\n  \"lng\": 31.7\n}" }
      },
      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
@@ -126,7 +125,7 @@ json
      "request": {
       "method": "GET",
       "header": [{ "key": "Authorization", "value": "Bearer {{riderToken}}" }],
-      "url": "{{baseUrl}}/bikes/{{bikeId}}/location"
+      "url": "{{baseUrl}}/api/bikes/{{bikeId}}/location"
      },
      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
       "pm.test('Status is 200', () => pm.response.to.have.status(200));",
@@ -138,7 +137,7 @@ json
      "request": {
       "method": "GET",
       "header": [{ "key": "Authorization", "value": "Bearer {{riderToken}}" }],
-      "url": "{{baseUrl}}/bikes/99999/location"
+      "url": "{{baseUrl}}/api/bikes/99999/location"
      },
      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
       "pm.test('Status is 404', () => pm.response.to.have.status(404));"
@@ -148,7 +147,7 @@ json
   }
  ],
  "variable": [
-  { "key": "baseUrl", "value": "http://localhost:3000/api" },
+  { "key": "baseUrl", "value": "http://localhost:3000" },
   { "key": "riderToken", "value": "" },
   { "key": "bikeId", "value": "1" },
   { "key": "qrPayload", "value": "" },
