@@ -1,9 +1,8 @@
-js
 // src/services/smartLock.service.js
 // Smart Lock & GPS module (Member 8, US-008).
 // Business rules + SQL only. This file never touches req or res.
 
-const pool = require('../config/database');
+const pool = require('../config/db');
 const HttpError = require('../utils/httpError');
 
 // SMART LOCK: POST /api/bikes/:id/unlock
@@ -24,12 +23,13 @@ async function unlockAndStartTrip(bikeId, userId, qrPayload) {
     // The scanned QR code must match this bike's QR code (bikes.qr_code, made by Adel's POST /api/bikes)
     if (bike.qr_code !== qrPayload) throw new HttpError(400, 'Invalid QR code');
 
-    // The bike must be free
+    // The bike must be free and docked at a station (rentals.start_station_id is required)
     if (bike.bike_status !== 'available') throw new HttpError(409, `Bike is ${bike.bike_status}`);
+    if (!bike.station_id) throw new HttpError(409, 'Bike is not docked at a station');
 
-    // The rider must not already be riding another bike (active rental = no end_time)
+    // The rider must not already be riding another bike (same rule as Abdullah's end-rental)
     const active = await client.query(
-      'SELECT 1 FROM rentals WHERE user_id = $1 AND end_time IS NULL', [userId]);
+      `SELECT 1 FROM rentals WHERE user_id = $1 AND rental_status = 'active' AND end_time IS NULL`, [userId]);
     if (active.rowCount) throw new HttpError(409, 'You already have an active rental');
 
     // Unlock the bike and take it off its station
