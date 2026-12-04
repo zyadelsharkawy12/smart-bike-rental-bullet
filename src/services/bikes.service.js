@@ -5,7 +5,7 @@
 
 const crypto = require('crypto');
 const QRCode = require('qrcode');
-const pool = require('../config/database');
+const pool = require('../config/db');
 const HttpError = require('../utils/httpError');
 
 // Values allowed by the CHECK constraint on bikes.bike_status
@@ -106,6 +106,13 @@ async function createBike({ model, brand, stationId }, adminId) {
     // Make the QR image BEFORE committing: if it fails, the bike insert is rolled back
     // (the image is what the app/printer uses; the payload itself is what gets scanned)
     const qrDataUrl = await QRCode.toDataURL(bike.qr_code);
+
+    // Also record the QR code in qr_codes (added by the M3 migration, 04_m3_migration.sql)
+    await client.query(
+      `INSERT INTO qr_codes (bike_id, payload, qr_data_url, is_active)
+       VALUES ($1, $2, $3, TRUE)`,
+      [bike.bike_id, bike.qr_code, qrDataUrl]
+    );
 
     await client.query('COMMIT');
 
