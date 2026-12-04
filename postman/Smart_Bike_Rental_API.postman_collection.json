@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Smart Bike Rental API",
+    "description": "GIU Smart Bike Rental App - Milestone 3 API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{riderToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "riderToken",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "bikeId",
+      "value": ""
+    },
+    {
+      "key": "qrPayload",
+      "value": ""
+    },
+    {
+      "key": "deviceKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Check API Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": []
+    },
+    {
+      "name": "Stations",
+      "item": []
+    },
+    {
+      "name": "Bikes",
+      "item": []
+    },
+    {
+      "name": "Rentals",
+      "item": []
+    },
+    {
+      "name": "Reports & Admin",
+      "item": []
+    },
+    {
+      "name": "Authentication",
+      "item": []
+    },
+    {
+      "name": "Smart Lock & GPS",
+      "item": []
+    }
+  ]
+}
