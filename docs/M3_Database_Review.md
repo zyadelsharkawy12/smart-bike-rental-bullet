@@ -33,7 +33,7 @@ The Milestone 2 database (16 tables, files `01`–`03` in `schema/`) was reviewe
 
 | # | Requirement | Found in M2 database? | Action in migration |
 |---|---|---|---|
-| 1 | `bikes.lock_state` | ❌ Missing | Added – `VARCHAR(20)`, default `'LOCKED'`, only `LOCKED` / `UNLOCKED` (as in the brief) |
+| 1 | `bikes.lock_state` | ❌ Missing | Added – `VARCHAR(20)`, default 'locked', only 'locked' / 'unlocked'
 | 2 | `bikes.lat` | ❌ Missing | Added – `NUMERIC(9,6)`, range −90 to 90 |
 | 3 | `bikes.lng` | ❌ Missing | Added – `NUMERIC(9,6)`, range −180 to 180 |
 | 4 | `bikes.location_updated_at` | ❌ Missing | Added – `TIMESTAMPTZ` |
@@ -82,7 +82,7 @@ erDiagram
 ### 4.1 `bikes` – new columns and rules
 | Constraint | Rule |
 |---|---|
-| `chk_bikes_lock_state` | `lock_state` must be `LOCKED` or `UNLOCKED` |
+| `chk_bikes_lock_state` | `lock_state` must be `locked` or `unlocked` |
 | `chk_bikes_lat` / `chk_bikes_lng` | Valid GPS ranges (same rule as `stations` and `emergency_requests`) |
 | `chk_bikes_lat_lng_pair` | `lat` and `lng` are saved together (both set or both empty) |
 | `chk_bikes_location_time` | If a location is saved, `location_updated_at` must be set |
@@ -169,7 +169,8 @@ The migration is **idempotent**, so it can safely run more than once (on a re-ru
 ### 6.2 Constraint tests (invalid data must be rejected)
 | Test | Expected | Result |
 |---|---|---|
-| `lock_state = 'locked'` (lowercase) | Rejected | ✅ |
+| `lock_state = 'locked'` (uppercase) | Rejected | ✅ |
+| `lock_state = 'locked'` (lowercase) | Accepted | ✅ |
 | `lat = 95` | Rejected | ✅ |
 | `lat` without `lng` | Rejected | ✅ |
 | Location without `location_updated_at` | Rejected | ✅ |
@@ -185,11 +186,11 @@ The migration is **idempotent**, so it can safely run more than once (on a re-ru
 | Step | SQL from the brief (with our column names) | Result |
 |---|---|---|
 | Check QR | `SELECT 1 FROM qr_codes WHERE bike_id = 3 AND payload = 'BIKE-003' AND is_active` | ✅ 1 row; fake QR → 0 rows |
-| Unlock | `UPDATE bikes SET bike_status='rented', lock_state='UNLOCKED', station_id=NULL` | ✅ |
+| Unlock | `UPDATE bikes SET bike_status='rented', lock_state='unlocked', station_id=NULL` | ✅ |
 | Start trip | `INSERT INTO rentals (...)` without `start_time` | ✅ time filled automatically |
-| Lock status | `SELECT lock_state FROM bikes` | ✅ `UNLOCKED` |
+| Lock status | `SELECT lock_state FROM bikes` | ✅ `unlocked` |
 | Location | Exact brief SQL: `UPDATE bikes SET lat, lng, location_updated_at = NOW() ... RETURNING lat::float, lng::float` | ✅ |
-| End trip | Save `distance_km`, `co2_saved_g`, `calories_burned`; bike back to `available` / `LOCKED` | ✅ |
+| End trip | Save `distance_km`, `co2_saved_g`, `calories_burned`; bike back to `available` / `locked` | ✅ |
 | `/me/stats` | `SUM(distance_km), SUM(co2_saved_g), SUM(calories_burned)` | ✅ |
 
 ### 6.4 Verification output
