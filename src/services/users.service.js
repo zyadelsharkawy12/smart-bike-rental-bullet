@@ -77,11 +77,22 @@ async function updateUser(userId, updates) {
 }
 
 // Statistics need an approved formula or database fields
+
 async function getUserStats(userId) {
-    throw createError(
-        "Statistics are not configured yet. Distance, CO2 and calories data or approved calculation rules are required.",
-        501
-    );
+    const query = `
+        SELECT
+            COALESCE(SUM(distance_km), 0) AS total_distance_km,
+            COALESCE(SUM(co2_saved_g), 0) AS total_co2_saved_g,
+            COALESCE(SUM(calories_burned), 0) AS total_calories_burned
+        FROM rentals
+        WHERE user_id = $1
+          AND rental_status = 'completed'
+          AND end_time IS NOT NULL;
+    `;
+
+    const result = await pool.query(query, [userId]);
+
+    return result.rows[0];
 }
 
 module.exports = {
