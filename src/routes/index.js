@@ -12,6 +12,7 @@ router.get("/health", (req, res) => {
         message: "Smart Bike Rental API is healthy"
     });
 });
+const usersRoutes = require("./users.routes");
 router.use("/users", usersRoutes);
 
 module.exports = router;
