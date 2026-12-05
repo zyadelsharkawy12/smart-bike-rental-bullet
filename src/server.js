@@ -1,25 +1,23 @@
-require('dotenv').config();
 
-const express = require('express');
-const cors = require('cors');
+require("dotenv").config();
 
-const authRoutes = require('./routes/auth.routes');
+const app = require("./app");
+const pool = require("./config/db");
 
-const app = express();
+const PORT = Number(process.env.PORT) || 3000;
 
-app.use(cors());
-app.use(express.json());
+async function startServer() {
+    try {
+        await pool.query("SELECT NOW()");
+        console.log("PostgreSQL Connected Successfully!");
 
-// Authentication routes
-app.use('/api/auth', authRoutes);
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error("Database connection failed:", error.message);
+        process.exit(1);
+    }
+}
 
-// Test route
-app.get('/', (req, res) => {
-  res.send('Smart Bike Rental API is running');
-});
-
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+startServer();
