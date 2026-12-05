@@ -1,5 +1,5 @@
 
-const usersService = require("../services/users.service");
+const usersService = require("../../services/users.service");
 
 // Get authenticated user's ID from JWT
 function getAuthenticatedUserId(req) {
