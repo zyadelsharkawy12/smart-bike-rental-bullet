@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"full_name\": \"Test Rider\",\r
+
+    \  \"email\": \"invalid-email\",\r
+
+    \  \"password\": \"Test123456\",\r
+
+    \  \"phone_number\": \"01012345678\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 400\", function () {\r
+
+      \    pm.response.to.have.status(400);\r
+
+      });"
+    language: text/javascript
+order: 6000
