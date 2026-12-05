@@ -2,7 +2,8 @@
 const express = require("express");
 
 const router = express.Router();
-
+const authRoutes = require("./auth.routes");
+const stationsRoutes = require("./stations.routes");
 // API routes will be registered here
 router.get("/health", (req, res) => {
     res.status(200).json({
@@ -10,5 +11,6 @@ router.get("/health", (req, res) => {
         message: "Smart Bike Rental API is healthy"
     });
 });
-
+router.use("/auth", authRoutes);
+router.use("/stations", stationsRoutes);
 module.exports = router;
