@@ -1,11 +1,11 @@
 $kind: http-request
-url: "{{baseUrl}}/api/auth/login"
+url: http://localhost:3000/api/auth/register
 method: POST
 body:
   type: json
   content: "{\r
 
-    \  \"email\": \"wrong-email@example.com\",\r
+    \  \"email\": \"notfound@example.com\",\r
 
     \  \"password\": \"Test123456\"\r
 

@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/api/auth/register"
+url: http://localhost:3000/api/auth/register
 method: POST
 body:
   type: json

@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/api/auth/register"
+url: http://localhost:3000/api/auth/register
 method: POST
 body:
   type: json
@@ -7,13 +7,11 @@ body:
 
     \  \"full_name\": \"Test Rider\",\r
 
-    \  \"email\": \"test.rider@example.com\",\r
+    \  \"email\": \"test.success@example.com\",\r
 
-    \  \"password\": \"Test123456\",\r
+    \  \"password\": \"Test123456\"\r
 
-    \  \"phone_number\": \"01012345678\"\r
-
-    }\r\n"
+    }"
 scripts:
   - type: afterResponse
     code: "pm.test(\"Status code is 409\", function () {\r
