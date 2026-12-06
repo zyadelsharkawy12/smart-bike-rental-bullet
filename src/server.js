@@ -1,9 +1,10 @@
+
 require("dotenv").config();
 
 const app = require("./app");
 const pool = require("./config/db");
 
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 async function startServer() {
     try {

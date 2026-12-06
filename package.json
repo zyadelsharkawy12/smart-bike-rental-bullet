@@ -1,5 +1,6 @@
+
 {
-  "name": "smart-bike-rental-bullet-1",
+  "name": "smart-bike-rental-bullet",
   "version": "1.0.0",
   "description": "**GIU Software Engineering Project — Milestone 2: Database Design & Implementation**",
   "main": "index.js",
@@ -7,9 +8,9 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "start": "node src/server.js"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",

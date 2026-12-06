@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:3000/api/auth/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"full_name\": \"Test Rider\",\r
+
+    \  \"email\": \"test.success@example.com\",\r
+
+    \  \"password\": \"Test123456\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 409\", function () {\r
+
+      \    pm.response.to.have.status(409);\r
+
+      });"
+    language: text/javascript
+order: 8557

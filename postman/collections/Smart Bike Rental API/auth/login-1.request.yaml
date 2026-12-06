@@ -1,0 +1,64 @@
+$kind: http-request
+name: login
+url: http://localhost:3000/api/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"test.success@example.com\",\r
+
+    \  \"password\": \"Test123456\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Login returns JWT token\", function () {\r
+
+      \    const response = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(response).to.have.property(\"token\");\r
+
+      \    pm.expect(response.token).to.be.a(\"string\").and.not.empty;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Login returns user data\", function () {\r
+
+      \    const response = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(response).to.have.property(\"user\");\r
+
+      \    pm.expect(response.user).to.have.property(\"user_id\");\r
+
+      \    pm.expect(response.user.role).to.eql(\"rider\");\r
+
+      });\r
+
+      const response = pm.response.json();\r
+
+      \r
+
+      if (response.token) {\r
+
+      \    pm.collectionVariables.set(\"riderToken\", response.token);\r
+
+      \    console.log(\"Rider token saved successfully\");\r
+
+      }"
+    language: text/javascript
+order: 3000

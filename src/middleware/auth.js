@@ -1,51 +1,74 @@
 
-const jwt = require("jsonwebtoken");
+const jwt = require('jsonwebtoken');
 
 function authenticate(req, res, next) {
-    try {
-        // Get token from Authorization header
-        const authHeader = req.headers.authorization;
+  const authorizationHeader = req.headers.authorization;
 
-        if (!authHeader || !authHeader.startsWith("Bearer ")) {
-            return res.status(401).json({
-                success: false,
-                message: "Access denied. No token provided."
-            });
-        }
+  const match = typeof authorizationHeader === 'string'
+    ? authorizationHeader.trim().match(/^Bearer\s+(\S+)$/i)
+    : null;
 
-        const token = authHeader.split(" ")[1];
+  if (!match) {
+    return res.status(401).json({
+      success: false,
+      message: 'Authentication required'
+    });
+  }
 
-        // Verify token
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+  const secret = process.env.JWT_SECRET;
 
-        // Attach user information to request
-        req.user = decoded;
+  if (!secret) {
+    return next(new Error('JWT_SECRET environment variable is not configured'));
+  }
 
-        next();
+  try {
+    const decoded = jwt.verify(match[1], secret);
 
-    } catch (error) {
-        return res.status(401).json({
-            success: false,
-            message: "Invalid or expired token."
-        });
+    if (
+      !decoded ||
+      typeof decoded !== 'object' ||
+      Array.isArray(decoded) ||
+      !decoded.user_id ||
+      !['rider', 'admin', 'company'].includes(decoded.role)
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid or expired token'
+      });
     }
+
+    req.user = decoded;
+    return next();
+
+  } catch (error) {
+    return res.status(401).json({
+      success: false,
+      message: 'Invalid or expired token'
+    });
+  }
 }
 
-// Check user role (admin or rider)
 function authorize(...allowedRoles) {
-    return (req, res, next) => {
-        if (!req.user || !allowedRoles.includes(req.user.role)) {
-            return res.status(403).json({
-                success: false,
-                message: "Forbidden. You do not have permission."
-            });
-        }
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required'
+      });
+    }
 
-        next();
-    };
+    if (!allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'Forbidden. You do not have permission.'
+      });
+    }
+
+    return next();
+  };
 }
 
 module.exports = {
-    authenticate,
-    authorize
+  authenticate,
+  authorize
 };
