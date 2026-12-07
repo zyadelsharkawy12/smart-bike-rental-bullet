@@ -1,4 +1,4 @@
-js
+
 // scripts/simulate-bike.js
 // Simulated bike device (Member 8, US-008).
 // Polls the smart lock status and sends a changing GPS position every 5 seconds.
