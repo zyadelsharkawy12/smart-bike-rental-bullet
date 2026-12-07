@@ -40,8 +40,7 @@ async function getMe(req, res, next) {
 async function updateMe(req, res, next) {
     try {
         const userId = getAuthenticatedUserId(req);
-
-        const { full_name, phone_number } = req.body;
+const { full_name, phone_number } = req.body || {};
 
         if (
             full_name === undefined &&
