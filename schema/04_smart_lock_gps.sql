@@ -1,4 +1,4 @@
-sql
+
 -- schema/04_smart_lock_gps.sql  (Member 8, US-008)
 -- Adds the smart lock and GPS columns to the bikes table. Safe to run more than once.
 -- The QR code already exists in bikes.qr_code (Adel's bikes module), so no new table is needed.
