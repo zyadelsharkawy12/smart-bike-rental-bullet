@@ -1,4 +1,4 @@
-jsx
+
 // src/pages/Unlock.jsx
 // Milestone 4 – QR Code & Bike Unlock (Kenzy Ahmed)
 // Route: /unlock/:bikeId   (opened from the Stations / Bikes page)
