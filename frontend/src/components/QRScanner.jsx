@@ -1,4 +1,4 @@
-jsx
+
 // src/components/QRScanner.jsx
 // Milestone 4 – QR Code & Bike Unlock (Kenzy Ahmed)
 // Opens the phone's camera with html5-qrcode and reports the first QR code it reads.
