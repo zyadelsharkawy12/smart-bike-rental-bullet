@@ -3,6 +3,7 @@
 // status, station and, when asked, its QR code information.
 
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 // Team design colors (from the M4 task list)
 const COLORS = {
@@ -48,6 +49,17 @@ const styles = {
   },
   row: { display: 'flex', justifyContent: 'space-between', fontSize: 14, gap: 8 },
   rowLabel: { color: '#6B6B6B' },
+  unlockButton: {
+    display: 'block',
+    textAlign: 'center',
+    background: COLORS.gold,
+    color: '#FFFFFF',
+    borderRadius: 8,
+    padding: '10px 12px',
+    fontSize: 14,
+    fontWeight: 700,
+    textDecoration: 'none',
+  },
   qrButton: {
     alignSelf: 'flex-start',
     background: 'transparent',
@@ -137,6 +149,17 @@ export default function BikeCard({ bike }) {
         <span style={styles.rowLabel}>Last updated</span>
         <span>{formatTime(bike.updated_at)}</span>
       </div>
+
+      {/* Opens Kenzy's unlock page (US-008), only for bikes that can be rented */}
+      {bike.bike_status === 'available' && (
+        <Link
+          to={`/unlock/${bike.bike_id}`}
+          style={styles.unlockButton}
+          aria-label={`Unlock bike ${bike.bike_id}`}
+        >
+          Unlock
+        </Link>
+      )}
 
       {bike.qr_code && (
         <>
