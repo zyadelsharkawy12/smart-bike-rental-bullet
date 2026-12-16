@@ -68,11 +68,19 @@ export function AuthProvider({ children }) {
     setSession(newSession);
   };
 
-  const logout = useCallback(() => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    setSession(null);
-  }, []);
+ const logout = useCallback(() => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+
+  // Clear cached API data for the next user
+  if ("caches" in window) {
+    caches.delete("api-get").catch((error) => {
+      console.error("Failed to clear API cache:", error);
+    });
+  }
+
+  setSession(null);
+}, []);
 
   // Automatically logout when JWT expires
   useEffect(() => {
