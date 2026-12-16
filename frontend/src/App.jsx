@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Routes,
@@ -12,6 +11,8 @@ import PageLayout from "./components/PageLayout";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Report from "./pages/Report";
+import AdminReports from "./pages/admin/AdminReports";
 
 import "./App.css";
 
@@ -71,7 +72,7 @@ function App() {
               />
               <Route
                 path="/report"
-                element={<Placeholder title="Report Damage" />}
+                element={<Report />}
               />
             </Route>
           </Route>
@@ -93,7 +94,7 @@ function App() {
               />
               <Route
                 path="/admin/reports"
-                element={<Placeholder title="Manage Reports" />}
+                element={<AdminReports />}
               />
               <Route
                 path="/admin/stats"
