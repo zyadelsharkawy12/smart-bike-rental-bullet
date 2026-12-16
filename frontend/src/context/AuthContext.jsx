@@ -1,59 +1,98 @@
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  useEffect,
+  useState,
+  useCallback,
+} from "react";
 
-const AuthContext = createContext(null);
+import { jwtDecode } from "jwt-decode";
+import AuthContext from "./AuthContext";
+
+// Validate saved session on application startup
+function getInitialSession() {
+  const token = localStorage.getItem("token");
+  const savedUser = localStorage.getItem("user");
+
+  if (!token || !savedUser) {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    return null;
+  }
+
+  try {
+    const user = JSON.parse(savedUser);
+    const decodedToken = jwtDecode(token);
+
+    if (
+      !user ||
+      !decodedToken.exp ||
+      decodedToken.exp * 1000 <= Date.now()
+    ) {
+      throw new Error("Invalid or expired token");
+    }
+
+    return {
+      token,
+      user,
+      expiresAt: decodedToken.exp * 1000,
+    };
+  } catch {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    return null;
+  }
+}
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    const savedUser = localStorage.getItem("user");
-
-    try {
-      return savedUser ? JSON.parse(savedUser) : null;
-    } catch {
-      return null;
-    }
-  });
-
-  const [token, setToken] = useState(
-    () => localStorage.getItem("token")
-  );
-
-  useEffect(() => {
-    if (!token) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      setUser(null);
-      return;
-    }
-
-    localStorage.setItem("token", token);
-
-    if (user) {
-      localStorage.setItem("user", JSON.stringify(user));
-    }
-  }, [token, user]);
+  const [session, setSession] = useState(getInitialSession);
 
   const login = (token, userData) => {
+    const decodedToken = jwtDecode(token);
+
+    if (
+      !decodedToken.exp ||
+      decodedToken.exp * 1000 <= Date.now()
+    ) {
+      throw new Error("Invalid or expired token");
+    }
+
+    const newSession = {
+      token,
+      user: userData,
+      expiresAt: decodedToken.exp * 1000,
+    };
+
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify(userData));
 
-    setToken(token);
-    setUser(userData);
+    setSession(newSession);
   };
 
-  const logout = () => {
+  const logout = useCallback(() => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    setSession(null);
+  }, []);
 
-    setToken(null);
-    setUser(null);
-  };
+  // Automatically logout when JWT expires
+  useEffect(() => {
+    if (!session) return;
+
+    const remainingTime = session.expiresAt - Date.now();
+
+    const timer = setTimeout(() => {
+      logout();
+      window.location.replace("/login");
+    }, Math.max(remainingTime, 0));
+
+    return () => clearTimeout(timer);
+  }, [session, logout]);
 
   const value = {
-    user,
-    token,
-    isAuthenticated: Boolean(token && user),
-    role: user?.role || null,
+    user: session?.user || null,
+    token: session?.token || null,
+    isAuthenticated: Boolean(session),
+    role: session?.user?.role?.toLowerCase() || null,
     login,
     logout,
   };
@@ -63,14 +102,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error("useAuth must be used inside AuthProvider");
-  }
-
-  return context;
 }
