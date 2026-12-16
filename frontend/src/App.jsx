@@ -9,7 +9,10 @@ import {
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 
-// Temporary placeholder until team members implement their pages
+import History from "./pages/History";
+import Profile from "./pages/Profile";
+
+// Temporary pages until other team members finish their features
 function Placeholder({ title }) {
   return (
     <div style={{ padding: "30px", fontFamily: "Arial" }}>
@@ -42,7 +45,7 @@ function App() {
           />
 
           {/* Rider Routes */}
-          <Route element={<ProtectedRoute allowedRoles={["Rider"]} />}>
+          <Route element={<ProtectedRoute allowedRoles={["rider"]} />}>
             <Route
               path="/stations"
               element={<Placeholder title="Stations" />}
@@ -63,14 +66,16 @@ function App() {
               element={<Placeholder title="Active Ride" />}
             />
 
+            {/* Khadiga - History */}
             <Route
               path="/history"
-              element={<Placeholder title="Ride History" />}
+              element={<History />}
             />
 
+            {/* Khadiga - Profile */}
             <Route
               path="/profile"
-              element={<Placeholder title="Profile" />}
+              element={<Profile />}
             />
 
             <Route
@@ -80,7 +85,7 @@ function App() {
           </Route>
 
           {/* Admin Routes */}
-          <Route element={<ProtectedRoute allowedRoles={["Admin"]} />}>
+          <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
             <Route
               path="/admin"
               element={<Placeholder title="Admin Dashboard" />}
