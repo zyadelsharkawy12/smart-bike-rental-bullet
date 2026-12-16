@@ -6,14 +6,35 @@ function ProtectedRoute({ allowedRoles }) {
   const { isAuthenticated, role } = useAuth();
   const location = useLocation();
 
-  // Redirect unauthenticated users to Login
   if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return (
+      <Navigate
+        to="/login"
+        state={{ from: location }}
+        replace
+      />
+    );
   }
 
-  // Check whether the user's role is allowed
-  if (allowedRoles && !allowedRoles.includes(role)) {
-    return <Navigate to="/stations" replace />;
+  const normalizedRole = role?.toLowerCase();
+
+  const normalizedAllowedRoles = allowedRoles?.map((allowedRole) =>
+    allowedRole.toLowerCase()
+  );
+
+  if (
+    normalizedAllowedRoles &&
+    !normalizedAllowedRoles.includes(normalizedRole)
+  ) {
+    if (normalizedRole === "admin") {
+      return <Navigate to="/admin" replace />;
+    }
+
+    if (normalizedRole === "rider") {
+      return <Navigate to="/stations" replace />;
+    }
+
+    return <Navigate to="/login" replace />;
   }
 
   return <Outlet />;
