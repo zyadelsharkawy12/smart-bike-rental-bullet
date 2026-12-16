@@ -1,0 +1,33 @@
+
+:root {
+  /* Brand Colors */
+  --gold: #B8812A;
+  --red: #C8282B;
+
+  /* Background Colors */
+  --surface: #F7F5F0;
+  --white: #FFFFFF;
+
+  /* Text Colors */
+  --ink: #111111;
+  --text: #444444;
+  --text-light: #777777;
+
+  /* Status Colors */
+  --success: #238636;
+  --error: #C8282B;
+
+  /* Borders */
+  --border: #E5E0D6;
+
+  /* Typography */
+  --font-main: Arial, Helvetica, sans-serif;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* Shadows */
+  --shadow: 0 4px 12px rgba(17, 17, 17, 0.08);
+}
