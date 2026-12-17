@@ -77,13 +77,32 @@ function createService(pool) {
       ORDER BY r.end_time DESC, r.rental_id DESC`, [userId]);
     return rows;
   }
-  return { endRental, history };
+    async function active(userId) {
+    if (!validId(userId)) {
+      throw fail(401, 'Invalid authenticated user');
+    }
+
+    const { rows } = await pool.query(`
+      SELECT *
+      FROM rentals
+      WHERE user_id = $1
+        AND rental_status = 'active'
+        AND end_time IS NULL
+      ORDER BY start_time DESC
+      LIMIT 1
+    `, [userId]);
+
+    return rows[0] || null;
+  }
+
+  return { endRental, history, active };
 }
 
-
-  module.exports = {
-    endRental: (...args) => createService(require('../config/db')).endRental(...args),
-    history: (...args) => createService(require('../config/db')).history(...args),
-    createService, distanceKm
-  };
+module.exports = {
+  endRental: (...args) => createService(require('../config/db')).endRental(...args),
+  history: (...args) => createService(require('../config/db')).history(...args),
+  active: (...args) => createService(require('../config/db')).active(...args),
+  createService,
+  distanceKm
+};
   
