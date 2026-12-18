@@ -2,7 +2,7 @@
 
 **Task:** US-021 – PWA manifest & service worker  
 **Branch:** `feature/US-021-pwa-manifest-sw`  
-**Owner:** Ahmed Mahmoud  
+**Owner:** Ahmed Mahmoud     (prepared and tested)
 **Follows:** Milestone 4 brief, sections 2, 5.3, 7 and 8
 
 ## 1. Files in this branch (folder structure from brief section 5.3)
