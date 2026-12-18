@@ -13,6 +13,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Report from "./pages/Report";
 import AdminReports from "./pages/admin/AdminReports";
+import Bikes from "./pages/Bikes";
 
 import "./App.css";
 
@@ -52,7 +53,7 @@ function App() {
               />
               <Route
                 path="/bikes"
-                element={<Placeholder title="Bikes" />}
+                element={<Bikes />}
               />
               <Route
                 path="/unlock/:bikeId"
