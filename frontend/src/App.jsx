@@ -13,6 +13,11 @@ import PageLayout from "./components/PageLayout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
+import AdminHome from "./pages/admin/AdminHome";
+import AdminStations from "./pages/admin/AdminStations";
+import AdminBikes from "./pages/admin/AdminBikes";
+import AdminStats from "./pages/admin/AdminStats";
+
 import "./App.css";
 
 function Placeholder({ title }) {
@@ -45,60 +50,24 @@ function App() {
           {/* Rider Routes */}
           <Route element={<ProtectedRoute allowedRoles={["rider"]} />}>
             <Route element={<PageLayout />}>
-              <Route
-                path="/stations"
-                element={<Placeholder title="Stations" />}
-              />
-              <Route
-                path="/bikes"
-                element={<Placeholder title="Bikes" />}
-              />
-              <Route
-                path="/unlock/:bikeId"
-                element={<Placeholder title="Unlock Bike" />}
-              />
-              <Route
-                path="/ride"
-                element={<Placeholder title="Active Ride" />}
-              />
-              <Route
-                path="/history"
-                element={<Placeholder title="Ride History" />}
-              />
-              <Route
-                path="/profile"
-                element={<Placeholder title="Profile" />}
-              />
-              <Route
-                path="/report"
-                element={<Placeholder title="Report Damage" />}
-              />
+              <Route path="/stations" element={<Placeholder title="Stations" />} />
+              <Route path="/bikes" element={<Placeholder title="Bikes" />} />
+              <Route path="/unlock/:bikeId" element={<Placeholder title="Unlock Bike" />} />
+              <Route path="/ride" element={<Placeholder title="Active Ride" />} />
+              <Route path="/history" element={<Placeholder title="Ride History" />} />
+              <Route path="/profile" element={<Placeholder title="Profile" />} />
+              <Route path="/report" element={<Placeholder title="Report Damage" />} />
             </Route>
           </Route>
 
           {/* Admin Routes */}
           <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
             <Route element={<PageLayout />}>
-              <Route
-                path="/admin"
-                element={<Placeholder title="Admin Dashboard" />}
-              />
-              <Route
-                path="/admin/stations"
-                element={<Placeholder title="Manage Stations" />}
-              />
-              <Route
-                path="/admin/bikes"
-                element={<Placeholder title="Manage Bikes" />}
-              />
-              <Route
-                path="/admin/reports"
-                element={<Placeholder title="Manage Reports" />}
-              />
-              <Route
-                path="/admin/stats"
-                element={<Placeholder title="Admin Statistics" />}
-              />
+              <Route path="/admin" element={<AdminHome />} />
+              <Route path="/admin/stations" element={<AdminStations />} />
+              <Route path="/admin/bikes" element={<AdminBikes />} />
+              <Route path="/admin/reports" element={<Placeholder title="Manage Reports" />} />
+              <Route path="/admin/stats" element={<AdminStats />} />
             </Route>
           </Route>
 
