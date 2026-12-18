@@ -83,10 +83,36 @@ export default function History() {
     }
   }, []);
 
-  useEffect(() => {
-    loadHistory();
-  }, [loadHistory]);
+useEffect(() => {
+  let cancelled = false;
 
+  api.get("/rentals/history")
+    .then((response) => {
+      if (cancelled) return;
+
+      if (!Array.isArray(response.data)) {
+        throw new Error("Unexpected ride history response.");
+      }
+
+      setRides(response.data);
+      setError("");
+    })
+    .catch((err) => {
+      if (cancelled) return;
+
+      setError(
+        err.response?.data?.message ||
+        "Could not load your ride history. Please try again."
+      );
+    })
+    .finally(() => {
+      if (!cancelled) setLoading(false);
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
   const styles = {
     page: {
       minHeight: "100vh",
