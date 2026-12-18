@@ -67,12 +67,12 @@ function App() {
                 element={<Placeholder title="Active Ride" />}
               />
               <Route
-                path="/history"
-                element={<Placeholder title="Ride History" />}
+               path="/history"
+               element={<History />}
               />
               <Route
-                path="/profile"
-                element={<Placeholder title="Profile" />}
+           path="/profile"
+           element={<Profile />}
               />
               <Route
                 path="/report"
