@@ -8,6 +8,7 @@ import {
 import { AuthProvider } from "./context/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PageLayout from "./components/PageLayout";
+import OfflineBanner from "./components/OfflineBanner";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -39,6 +40,8 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        {/* US-021 PWA: shown on every page while the user is offline */}
+        <OfflineBanner />
         <Routes>
           <Route
             path="/"
