@@ -12,6 +12,7 @@ import PageLayout from "./components/PageLayout";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Stations from "./pages/Stations";
 
 import "./App.css";
 
@@ -47,7 +48,7 @@ function App() {
             <Route element={<PageLayout />}>
               <Route
                 path="/stations"
-                element={<Placeholder title="Stations" />}
+                element={<Stations />} 
               />
               <Route
                 path="/bikes"

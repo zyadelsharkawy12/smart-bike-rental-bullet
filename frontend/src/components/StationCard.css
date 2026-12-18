@@ -1,0 +1,74 @@
+
+.station-card {
+  background: #ffffff;
+  border: 1px solid #e8e4dc;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.station-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.station-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.station-card-header h2 {
+  margin: 0;
+  color: #252525;
+  font-size: 21px;
+}
+
+.station-badge {
+  background: #e8f5eb;
+  color: #258044;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.station-description {
+  color: #777;
+  margin: 12px 0 20px;
+}
+
+.station-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 18px;
+}
+
+.station-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.station-detail span {
+  color: #888;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.station-detail strong {
+  color: #333;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .station-details {
+    grid-template-columns: 1fr;
+  }
+}
