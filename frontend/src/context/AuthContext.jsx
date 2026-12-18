@@ -22,7 +22,6 @@ export function AuthProvider({ children }) {
     if (!token) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      setUser(null);
       return;
     }
 
@@ -64,7 +63,7 @@ export function AuthProvider({ children }) {
     </AuthContext.Provider>
   );
 }
-
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext);
 
