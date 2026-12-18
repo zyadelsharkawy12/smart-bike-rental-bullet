@@ -1,5 +1,6 @@
 
 import axios from "axios";
+import { clearUserCache } from "../utils/pwaCache";
 
 // Create a shared Axios instance
 const api = axios.create({
@@ -34,6 +35,7 @@ api.interceptors.response.use(
     ) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
+      clearUserCache(); // US-021: auto-logout also removes saved data
 
       window.location.href = "/login";
     }

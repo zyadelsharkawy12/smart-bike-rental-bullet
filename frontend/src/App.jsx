@@ -6,12 +6,20 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PageLayout from "./components/PageLayout";
+import OfflineBanner from "./components/OfflineBanner";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Ride from "./pages/Ride";
+import RideSummary from "./pages/RideSummary";
+import Report from "./pages/Report";
+import AdminReports from "./pages/admin/AdminReports";
+import Bikes from "./pages/Bikes";
+import History from "./pages/History";
+import Profile from "./pages/Profile";
 
 import AdminHome from "./pages/admin/AdminHome";
 import AdminStations from "./pages/admin/AdminStations";
@@ -37,11 +45,10 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <OfflineBanner />
+
         <Routes>
-          <Route
-            path="/"
-            element={<Navigate to="/login" replace />}
-          />
+          <Route path="/" element={<Navigate to="/login" replace />} />
 
           {/* Public Routes */}
           <Route path="/login" element={<Login />} />
@@ -51,12 +58,13 @@ function App() {
           <Route element={<ProtectedRoute allowedRoles={["rider"]} />}>
             <Route element={<PageLayout />}>
               <Route path="/stations" element={<Placeholder title="Stations" />} />
-              <Route path="/bikes" element={<Placeholder title="Bikes" />} />
+              <Route path="/bikes" element={<Bikes />} />
               <Route path="/unlock/:bikeId" element={<Placeholder title="Unlock Bike" />} />
-              <Route path="/ride" element={<Placeholder title="Active Ride" />} />
-              <Route path="/history" element={<Placeholder title="Ride History" />} />
-              <Route path="/profile" element={<Placeholder title="Profile" />} />
-              <Route path="/report" element={<Placeholder title="Report Damage" />} />
+              <Route path="/ride" element={<Ride />} />
+              <Route path="/ride-summary" element={<RideSummary />} />
+              <Route path="/history" element={<History />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/report" element={<Report />} />
             </Route>
           </Route>
 
@@ -66,7 +74,7 @@ function App() {
               <Route path="/admin" element={<AdminHome />} />
               <Route path="/admin/stations" element={<AdminStations />} />
               <Route path="/admin/bikes" element={<AdminBikes />} />
-              <Route path="/admin/reports" element={<Placeholder title="Manage Reports" />} />
+              <Route path="/admin/reports" element={<AdminReports />} />
               <Route path="/admin/stats" element={<AdminStats />} />
             </Route>
           </Route>
