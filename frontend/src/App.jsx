@@ -18,6 +18,10 @@ import AdminReports from "./pages/admin/AdminReports";
 
 import "./App.css";
 
+import History from "./pages/History";
+import Profile from "./pages/Profile";
+
+// Temporary pages until other team members finish their features
 function Placeholder({ title }) {
   return (
     <div className="placeholder-page">
@@ -68,12 +72,12 @@ function App() {
               />
 
               <Route
-                path="/history"
-                element={<Placeholder title="Ride History" />}
+               path="/history"
+               element={<History />}
               />
               <Route
-                path="/profile"
-                element={<Placeholder title="Profile" />}
+           path="/profile"
+           element={<Profile />}
               />
               <Route
                 path="/report"
