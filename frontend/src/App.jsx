@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Routes,
@@ -6,16 +5,26 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PageLayout from "./components/PageLayout";
+import OfflineBanner from "./components/OfflineBanner";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Stations from "./pages/Stations";
+import Ride from "./pages/Ride";
+import RideSummary from "./pages/RideSummary";
+import Report from "./pages/Report";
+import AdminReports from "./pages/admin/AdminReports";
+import Bikes from "./pages/Bikes";
 
 import "./App.css";
 
+import History from "./pages/History";
+import Profile from "./pages/Profile";
+
+// Temporary pages until other team members finish their features
 function Placeholder({ title }) {
   return (
     <div className="placeholder-page">
@@ -33,6 +42,8 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        {/* US-021 PWA: shown on every page while the user is offline */}
+        <OfflineBanner />
         <Routes>
           <Route
             path="/"
@@ -52,27 +63,30 @@ function App() {
               />
               <Route
                 path="/bikes"
-                element={<Placeholder title="Bikes" />}
+                element={<Bikes />}
               />
               <Route
                 path="/unlock/:bikeId"
                 element={<Placeholder title="Unlock Bike" />}
               />
+
+              <Route path="/ride" element={<Ride />} />
               <Route
-                path="/ride"
-                element={<Placeholder title="Active Ride" />}
+                path="/ride-summary"
+                element={<RideSummary />}
+              />
+
+              <Route
+               path="/history"
+               element={<History />}
               />
               <Route
-                path="/history"
-                element={<Placeholder title="Ride History" />}
-              />
-              <Route
-                path="/profile"
-                element={<Placeholder title="Profile" />}
+           path="/profile"
+           element={<Profile />}
               />
               <Route
                 path="/report"
-                element={<Placeholder title="Report Damage" />}
+                element={<Report />}
               />
             </Route>
           </Route>
@@ -94,7 +108,7 @@ function App() {
               />
               <Route
                 path="/admin/reports"
-                element={<Placeholder title="Manage Reports" />}
+                element={<AdminReports />}
               />
               <Route
                 path="/admin/stats"

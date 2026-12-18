@@ -1,0 +1,150 @@
+/* Reports module only; preserve the application's shared theme and layout. */
+.reports-module .report-form-card {
+  max-width: 680px;
+}
+
+.reports-module .report-form,
+.reports-module .report-field {
+  display: grid;
+}
+.reports-module .report-form { gap: 22px; }
+.reports-module .report-field { gap: 7px; min-width: 0; }
+.reports-module .report-field label { font-weight: 600; }
+.reports-module .report-required { color: var(--red, #C8282B); }
+.reports-module .report-optional,
+.reports-module .report-help,
+.reports-module .report-count {
+  color: var(--text-light, #615D55);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+.reports-module textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.reports-module .report-submit { justify-self: start; }
+.reports-module button:disabled { opacity: 0.65; cursor: wait; }
+.reports-module button:focus-visible {
+  outline: 2px solid var(--gold, #B8812A);
+  outline-offset: 3px;
+}
+.reports-module .btn-primary {
+  color: var(--ink, #111111);
+}
+.reports-module .report-notice {
+  padding: 12px 14px;
+  margin: 0;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid currentColor;
+}
+.reports-module .report-notice--error { color: #A91F22; background: #FCE7E7; }
+.reports-module .report-notice--success { color: #17653A; background: #E7F5EB; }
+
+.reports-module .admin-reports-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.reports-module .admin-reports-heading p { margin-bottom: 0; }
+.reports-module .admin-reports-card { min-width: 0; }
+.reports-module .admin-reports-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.reports-module .report-count { margin-bottom: 16px; }
+.reports-module .report-empty { padding: 18px 0; text-align: center; margin: 0; }
+.reports-module .admin-reports-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.reports-module .admin-reports-table {
+  width: 100%;
+  min-width: 800px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+.reports-module .admin-reports-table th {
+  background: var(--surface, #F7F5F0);
+  text-align: left;
+}
+.reports-module .admin-reports-table th,
+.reports-module .admin-reports-table td {
+  padding: 14px 12px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border, #DED9D0);
+  overflow-wrap: anywhere;
+}
+.reports-module .admin-reports-table td small {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-light, #615D55);
+}
+.reports-module .admin-reports-table .report-description-cell {
+  min-width: 180px;
+  max-width: 300px;
+  white-space: pre-wrap;
+}
+.reports-module .report-status {
+  display: inline-block;
+  border-radius: 20px;
+  background: var(--surface, #F7F5F0);
+  border: 1px solid var(--border, #DED9D0);
+  padding: 5px 10px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.reports-module .report-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .reports-module .report-submit { width: 100%; }
+  .reports-module .admin-reports-filters { grid-template-columns: 1fr; }
+  .reports-module .admin-reports-table-wrap { overflow-x: visible; }
+  .reports-module .admin-reports-table { min-width: 0; }
+  .reports-module .admin-reports-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .reports-module .admin-reports-table,
+  .reports-module .admin-reports-table tbody,
+  .reports-module .admin-reports-table tr,
+  .reports-module .admin-reports-table td {
+    display: block;
+    width: 100%;
+  }
+  .reports-module .admin-reports-table tr {
+    border: 1px solid var(--border, #DED9D0);
+    border-radius: var(--radius-sm, 8px);
+    margin-bottom: 14px;
+    padding: 8px 12px;
+  }
+  .reports-module .admin-reports-table td {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border, #DED9D0);
+    max-width: none;
+    min-width: 0;
+  }
+  .reports-module .admin-reports-table td:last-child { border-bottom: 0; }
+  .reports-module .admin-reports-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-light, #615D55);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+}
