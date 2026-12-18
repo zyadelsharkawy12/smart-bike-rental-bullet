@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
+import InstallButton from "./InstallButton";
 import "./Layout.css";
 
 function Navbar() {
@@ -78,6 +79,9 @@ function Navbar() {
               {normalizedRole || "account"}
             </span>
           </div>
+
+          {/* US-021 PWA: "Install app" (hidden when already installed) */}
+          <InstallButton />
 
           <button
             type="button"

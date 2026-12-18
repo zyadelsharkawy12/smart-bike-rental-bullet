@@ -7,6 +7,7 @@ import {
 
 import { jwtDecode } from "jwt-decode";
 import AuthContext from "./AuthContext";
+import { clearUserCache } from "../utils/pwaCache";
 
 // Validate saved session on application startup
 function getInitialSession() {
@@ -47,6 +48,7 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(getInitialSession);
 
   const login = (token, userData) => {
+    clearUserCache(); // US-021: start with no saved data from a previous user
     const decodedToken = jwtDecode(token);
 
     if (
