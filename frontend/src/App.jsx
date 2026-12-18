@@ -11,6 +11,8 @@ import PageLayout from "./components/PageLayout";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Ride from "./pages/Ride";
+import RideSummary from "./pages/RideSummary";
 import Report from "./pages/Report";
 import AdminReports from "./pages/admin/AdminReports";
 
@@ -58,10 +60,13 @@ function App() {
                 path="/unlock/:bikeId"
                 element={<Placeholder title="Unlock Bike" />}
               />
+
+              <Route path="/ride" element={<Ride />} />
               <Route
-                path="/ride"
-                element={<Placeholder title="Active Ride" />}
+                path="/ride-summary"
+                element={<RideSummary />}
               />
+
               <Route
                 path="/history"
                 element={<Placeholder title="Ride History" />}

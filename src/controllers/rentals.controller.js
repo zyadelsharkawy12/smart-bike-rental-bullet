@@ -1,4 +1,3 @@
-
 'use strict';
 
 const service = require('../services/rentals.service');
@@ -25,4 +24,13 @@ async function history(req, res, next) {
   }
 }
 
-module.exports = { endRental, history };
+async function active(req, res, next) {
+  try {
+    const rental = await service.active(req.user.user_id);
+    res.status(200).json({ rental });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { endRental, history, active };
