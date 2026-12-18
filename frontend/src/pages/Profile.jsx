@@ -149,9 +149,46 @@ export default function Profile() {
     }
   }, []);
 
-  useEffect(() => {
-    loadProfile();
-  }, [loadProfile]);
+ useEffect(() => {
+  let cancelled = false;
+
+  Promise.all([
+    api.get("/users/me"),
+    api.get("/users/me/stats"),
+  ])
+    .then(([profileResponse, statsResponse]) => {
+      if (cancelled) return;
+
+      const user = profileResponse.data?.data;
+      const userStats = statsResponse.data?.data;
+
+      if (!user) {
+        throw new Error("Profile information was not returned.");
+      }
+
+      setProfile(user);
+      setFullName(user.full_name || "");
+      setPhoneNumber(user.phone_number || "");
+      setStats(userStats || {});
+      setError("");
+    })
+    .catch((err) => {
+      if (cancelled) return;
+
+      setError(
+        err.response?.data?.message ||
+        err.message ||
+        "Could not load your profile. Please try again."
+      );
+    })
+    .finally(() => {
+      if (!cancelled) setLoading(false);
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   async function handleUpdate(event) {
     event.preventDefault();
