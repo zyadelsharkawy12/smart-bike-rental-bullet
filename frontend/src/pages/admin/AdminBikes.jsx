@@ -39,8 +39,8 @@ function AdminBikes() {
   };
 
   useEffect(() => {
-    fetchData();
-  }, []);
+  Promise.resolve().then(() => fetchData());
+}, []);
 
   const handleChange = (e) => {
     setForm({

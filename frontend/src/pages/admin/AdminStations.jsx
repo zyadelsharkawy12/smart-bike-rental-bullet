@@ -33,8 +33,8 @@ function AdminStations() {
   };
 
   useEffect(() => {
-    fetchStations();
-  }, []);
+  Promise.resolve().then(() => fetchStations());
+}, []);
 
   const handleChange = (e) => {
     setForm({
