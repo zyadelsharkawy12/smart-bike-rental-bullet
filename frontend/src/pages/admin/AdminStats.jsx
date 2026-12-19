@@ -23,8 +23,8 @@ function AdminStats() {
   };
 
   useEffect(() => {
-    fetchStats();
-  }, []);
+  Promise.resolve().then(() => fetchStats());
+}, []);
 
   const statCards = [
     { label: "Total Bikes", key: "total_bikes", icon: "🚲" },
