@@ -149,10 +149,10 @@ export default function Bikes() {
   // overwriting newer ones when the rider changes filters quickly)
   const requestId = useRef(0);
 
-  const loadBikes = useCallback(async ({ quiet = false } = {}) => {
+  // State only changes after the request finishes, so this is safe to call
+  // from useEffect. Loading/refreshing flags are set by the click handlers.
+  const loadBikes = useCallback(async () => {
     const id = ++requestId.current;
-    if (quiet) setRefreshing(true);
-    else setLoading(true);
 
     try {
       const params = statusFilter ? { status: statusFilter } : {};
@@ -173,14 +173,21 @@ export default function Bikes() {
   }, [statusFilter]);
 
   // Load when the page opens and whenever the status filter changes
+  // CHANGED: the call runs a moment later, so no state is set directly in the effect
   useEffect(() => {
-    loadBikes();
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) loadBikes();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [loadBikes]);
 
   // Refresh availability every 30 seconds, but only while the tab is visible
   useEffect(() => {
     const timer = setInterval(() => {
-      if (document.visibilityState === 'visible') loadBikes({ quiet: true });
+      if (document.visibilityState === 'visible') loadBikes();
     }, AUTO_REFRESH_MS);
     return () => clearInterval(timer);
   }, [loadBikes]);
@@ -219,7 +226,10 @@ export default function Bikes() {
           <button
             type="button"
             style={{ ...styles.refreshButton, opacity: refreshing || loading ? 0.7 : 1 }}
-            onClick={() => loadBikes({ quiet: true })}
+            onClick={() => {
+              setRefreshing(true);
+              loadBikes();
+            }}
             disabled={refreshing || loading}
           >
             {refreshing ? 'Refreshing…' : 'Refresh'}
@@ -251,7 +261,11 @@ export default function Bikes() {
                 key={filter.label}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setStatusFilter(filter.value)}
+                onClick={() => {
+                  if (filter.value === statusFilter) return;
+                  setLoading(true);
+                  setStatusFilter(filter.value);
+                }}
                 style={{
                   ...styles.filterButton,
                   background: active ? COLORS.ink : '#FFFFFF',
