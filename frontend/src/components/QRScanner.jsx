@@ -1,4 +1,3 @@
-
 // src/components/QRScanner.jsx
 // Milestone 4 – QR Code & Bike Unlock (Kenzy Ahmed)
 // Opens the phone's camera with html5-qrcode and reports the first QR code it reads.
@@ -56,41 +55,41 @@ export default function QRScanner({ active = true, paused = false, onScan, onErr
   // Turn the camera on or off when `active` changes.
   // (Started on the next tick because React's development mode mounts components twice.)
   useEffect(() => {
+    async function startCamera() {
+      const scanner = scannerRef.current;
+      if (!scanner || runningRef.current) return;
+      setStatus('starting');
+      try {
+        await scanner.start(
+          { facingMode: 'environment' }, // back camera on phones
+          { fps: 10, qrbox: { width: 240, height: 240 } },
+          (decodedText) => {
+            if (handledRef.current) return;
+            handledRef.current = true;
+            onScanRef.current?.(decodedText.trim());
+          },
+          () => {}, // "no QR code in this frame" – ignore
+        );
+        runningRef.current = true;
+        setStatus('on');
+      } catch (err) {
+        setStatus('off');
+        onErrorRef.current?.(cameraErrorMessage(err));
+      }
+    }
+
+    async function stopCamera() {
+      const scanner = scannerRef.current;
+      if (!scanner || !runningRef.current) return;
+      runningRef.current = false;
+      await videoPlaying(); // stopping before the video plays makes the browser throw an error
+      await scanner.stop();
+      setStatus('off');
+    }
+
     const timer = setTimeout(() => queue(active ? startCamera : stopCamera), 0);
     return () => clearTimeout(timer);
-  }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  async function startCamera() {
-    const scanner = scannerRef.current;
-    if (!scanner || runningRef.current) return;
-    setStatus('starting');
-    try {
-      await scanner.start(
-        { facingMode: 'environment' }, // back camera on phones
-        { fps: 10, qrbox: { width: 240, height: 240 } },
-        (decodedText) => {
-          if (handledRef.current) return;
-          handledRef.current = true;
-          onScanRef.current?.(decodedText.trim());
-        },
-        () => {}, // "no QR code in this frame" – ignore
-      );
-      runningRef.current = true;
-      setStatus('on');
-    } catch (err) {
-      setStatus('off');
-      onErrorRef.current?.(cameraErrorMessage(err));
-    }
-  }
-
-  async function stopCamera() {
-    const scanner = scannerRef.current;
-    if (!scanner || !runningRef.current) return;
-    runningRef.current = false;
-    await videoPlaying(); // stopping before the video plays makes the browser throw an error
-    await scanner.stop();
-    setStatus('off');
-  }
+  }, [active]);
 
   // After an error the parent sets paused=false again: allow a new scan
   useEffect(() => {
