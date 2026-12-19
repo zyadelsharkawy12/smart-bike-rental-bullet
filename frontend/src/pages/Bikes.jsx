@@ -173,8 +173,15 @@ export default function Bikes() {
   }, [statusFilter]);
 
   // Load when the page opens and whenever the status filter changes
+  // CHANGED: the call runs a moment later, so no state is set directly in the effect
   useEffect(() => {
-    loadBikes();
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) loadBikes();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [loadBikes]);
 
   // Refresh availability every 30 seconds, but only while the tab is visible
