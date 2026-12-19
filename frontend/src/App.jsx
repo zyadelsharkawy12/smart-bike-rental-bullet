@@ -13,11 +13,13 @@ import OfflineBanner from "./components/OfflineBanner";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Stations from "./pages/Stations";
+import Bikes from "./pages/Bikes";
+import Unlock from "./pages/Unlock";
 import Ride from "./pages/Ride";
 import RideSummary from "./pages/RideSummary";
 import Report from "./pages/Report";
 import AdminReports from "./pages/admin/AdminReports";
-import Bikes from "./pages/Bikes";
 import History from "./pages/History";
 import Profile from "./pages/Profile";
 
@@ -57,9 +59,21 @@ function App() {
           {/* Rider Routes */}
           <Route element={<ProtectedRoute allowedRoles={["rider"]} />}>
             <Route element={<PageLayout />}>
-              <Route path="/stations" element={<Placeholder title="Stations" />} />
-              <Route path="/bikes" element={<Bikes />} />
-              <Route path="/unlock/:bikeId" element={<Placeholder title="Unlock Bike" />} />
+              <Route
+                path="/stations"
+                element={<Stations />}
+              />
+
+              <Route
+                path="/bikes"
+                element={<Bikes />}
+              />
+
+              <Route
+                path="/unlock/:bikeId"
+                element={<Unlock />}
+              />
+
               <Route path="/ride" element={<Ride />} />
               <Route path="/ride-summary" element={<RideSummary />} />
               <Route path="/history" element={<History />} />
@@ -90,3 +104,4 @@ function App() {
 }
 
 export default App;
+  
