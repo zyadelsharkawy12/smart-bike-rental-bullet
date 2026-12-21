@@ -15,7 +15,7 @@ function Stations() {
       try {
         const response = await api.get("/stations");
         setStations(response.data.data || []);
-      } catch (err) {
+      } catch {
         setError("Failed to load stations. Please try again.");
       } finally {
         setLoading(false);
